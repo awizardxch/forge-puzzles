@@ -72,8 +72,19 @@ def on(network: str | None):
         os.environ["FORGE_NETWORK"] = network
 
 
+API_TABLES = Path(__file__).resolve().parent.parent / "api" / "_forgeVersion.js"
+# The public repository ships neither the router's api/ nor the frozen V17: what needs them is
+# skipped there, by name, and the suite then exits 2 (not exercised), never 0.
+skipped: list[str] = []
+
+
+def skip(label: str, why: str) -> None:
+    skipped.append(label)
+    print(f"  [skip] {label}: {why}")
+
+
 def api_tables() -> tuple[dict, dict]:
-    text = (Path(__file__).resolve().parent.parent / "api" / "_forgeVersion.js").read_text(encoding="utf-8")
+    text = API_TABLES.read_text(encoding="utf-8")
     m = re.search(r"FORGE_CREATE_PROTOCOL_BY_NETWORK\s*=\s*Object\.freeze\(\{\s*mainnet:\s*(\d+),\s*testnet:\s*(\d+)\s*\}\)", text)
     f = re.search(r"FORGE_CREATE_FALLBACK_BY_NETWORK\s*=\s*Object\.freeze\(\{\s*mainnet:\s*Object\.freeze\(\[([\d,\s]*)\]\),"
                   r"\s*testnet:\s*Object\.freeze\(\[([\d,\s]*)\]\)\s*\}\)", text)
@@ -113,9 +124,12 @@ def main() -> int:
               forge_network.CREATE_FALLBACK_BY_NETWORK == FALLBACK, str(forge_network.CREATE_FALLBACK_BY_NETWORK))
         check("mainnet never creates V18 (19) or V19 (20): V20 is its only rung",
               EXPECTED["mainnet"] == 21 and not FALLBACK["mainnet"])
-        target, fallback = api_tables()
-        check("api/_forgeVersion.js FORGE_CREATE_PROTOCOL_BY_NETWORK says the same", target == EXPECTED, str(target))
-        check("api/_forgeVersion.js FORGE_CREATE_FALLBACK_BY_NETWORK says the same", fallback == FALLBACK, str(fallback))
+        if API_TABLES.is_file():
+            target, fallback = api_tables()
+            check("api/_forgeVersion.js FORGE_CREATE_PROTOCOL_BY_NETWORK says the same", target == EXPECTED, str(target))
+            check("api/_forgeVersion.js FORGE_CREATE_FALLBACK_BY_NETWORK says the same", fallback == FALLBACK, str(fallback))
+        else:
+            skip("the router's own tables say the same", "api/_forgeVersion.js is not in this tree")
         check("no network ever creates V17 (18)", 18 not in EXPECTED.values() and all(18 not in f for f in FALLBACK.values()))
         check("the V18 lane is carried (19 in forge_stdin._LANES)", 19 in forge_stdin._LANES)
         check("the V19 lane is carried (20 in forge_stdin._LANES)", 20 in forge_stdin._LANES)
@@ -205,8 +219,11 @@ def main() -> int:
             check("  a single-pool action naming two revisions is refused", False, "accepted")
         except ValueError as exc:
             check("  a single-pool action naming two revisions is refused", "mix" in str(exc))
-        check("  a route across V16, V17 and V18 is built by the V18 lane",
-              forge_stdin._lane_version({"action": "multihop-swap", "pools": [{"protocol_version": v} for v in (17, 18, 19)]}) == 19)
+        if 18 in forge_stdin._LANES:
+            check("  a route across V16, V17 and V18 is built by the V18 lane",
+                  forge_stdin._lane_version({"action": "multihop-swap", "pools": [{"protocol_version": v} for v in (17, 18, 19)]}) == 19)
+        else:
+            skip("a route across V16, V17 and V18", "no V17 in this tree")
         check("  a protocol-20 snapshot resolves to V19",
               forge_stdin._lane_version({"action": "swap", "pool": {"protocol_version": 20}}) == 20)
         check("  a route across V16, V18 and V19 is built by the V19 lane",
@@ -219,6 +236,9 @@ def main() -> int:
               forge_network.create_protocol(lambda tag: tag == "v20") == 21)
         for action, (src, dst) in (("migrate-v16-to-v20", (17, 21)), ("migrate-v17-to-v20", (18, 21)),
                                    ("migrate-v18-to-v20", (19, 21)), ("migrate-v19-to-v20", (20, 21))):
+            if 18 in (src, dst) and 18 not in forge_stdin._LANES:
+                skip(action, "no V17 in this tree")
+                continue
             got = forge_stdin._lane_version({"action": action, "sourcePool": {"protocol_version": src}, "pool": {"protocol_version": dst}})
             check(f"  {action} is built by the protocol-21 lane", got == 21 and forge_stdin._MIGRATIONS.get(action) == (src, dst), str(got))
         pairs = {"migrate-v16-to-v17": (17, 18), "migrate-v16-to-v18": (17, 19), "migrate-v17-to-v18": (18, 19),
@@ -226,13 +246,17 @@ def main() -> int:
         for action, want in (("migrate-v16-to-v17", 18), ("migrate-v16-to-v18", 19), ("migrate-v17-to-v18", 19),
                              ("migrate-v16-to-v19", 20), ("migrate-v17-to-v19", 20), ("migrate-v18-to-v19", 20)):
             src, dst = pairs[action]
+            if 18 in (src, dst) and 18 not in forge_stdin._LANES:
+                skip(action, "no V17 in this tree")
+                continue
             got = forge_stdin._lane_version({"action": action, "sourcePool": {"protocol_version": src}, "pool": {"protocol_version": dst}})
             check(f"  {action} is built by the protocol-{want} lane", got == want, str(got))
     finally:
         on(saved)
 
-    print(f"\n{sum(results)}/{len(results)} creation-default checks passed")
-    return 0 if all(results) else 1
+    print(f"\n{sum(results)}/{len(results)} creation-default checks passed"
+          + (f", {len(skipped)} not exercised" if skipped else ""))
+    return 1 if not all(results) else 2 if skipped else 0
 
 
 if __name__ == "__main__":
