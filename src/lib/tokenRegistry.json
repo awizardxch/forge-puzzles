@@ -1,0 +1,212 @@
+{
+  "tokens": [
+    {
+      "assetId": "txch",
+      "symbol": "TXCH",
+      "name": "Chia Testnet",
+      "decimals": 12
+    },
+    {
+      "assetId": "969289f721bed5723aa03c73efd7886c204e50ff4e80a8eacfb352b74e7305a7",
+      "symbol": "T6",
+      "name": "Token 6",
+      "decimals": 3,
+      "emoji": "🍕"
+    },
+    {
+      "assetId": "1341d936632cdc5bf3d6675cfcade6f3c75f51cfc09f19b1e53b96e4c364c653",
+      "symbol": "T11",
+      "name": "Token 11",
+      "decimals": 3,
+      "emoji": "🛸"
+    },
+    {
+      "assetId": "6cfc0cccc0eb818a5ddbf781176367aff153ad7ba5ea87d26618b6d4ed030b78",
+      "symbol": "10",
+      "name": "Token 10",
+      "decimals": 3
+    },
+    {
+      "assetId": "32bcad65145bc2301a6c4b19e3df8082a9accecfc06be0c0a0939c690b399443",
+      "symbol": "TEST 1",
+      "name": "Test Token 1",
+      "decimals": 3
+    },
+    {
+      "assetId": "41760f0c95e621d0f5ec7111ed027f878fd0fcc851a5d05e42911bbcf51be768",
+      "symbol": "TEST 2",
+      "name": "Test Token 2",
+      "decimals": 3
+    },
+    {
+      "assetId": "63e84f989ac1b31d885115c074e5aef8c51efa8498b5023b06f1a9dc127a053b",
+      "symbol": "TEST 3",
+      "name": "Test Token 3",
+      "decimals": 3
+    },
+    {
+      "assetId": "38ae3d2bfac9f42cab1a10269aa95ff821022c0d99d9b1adc3c88cd0604ae610",
+      "symbol": "TEST 4",
+      "name": "Test Token 4",
+      "decimals": 3
+    },
+    {
+      "assetId": "3d697c7c9da7e6bad3339b59663d73b6d63b5dae8760f68d72a2234f375877f5",
+      "symbol": "T12",
+      "name": "Token 12",
+      "decimals": 3
+    },
+    {
+      "assetId": "bc902425f779308b0cd5b64b22edba5513b39f279225b212adab2639e5b4d3a2",
+      "symbol": "FLP-T6-T11",
+      "name": "Forge LP - T6/T11 V4",
+      "decimals": 3
+    },
+    {
+      "assetId": "b542c6c92a15d423fc75e907d4c67f62533da654e8ceeb9371007a818733f98a",
+      "symbol": "FLP-TXCH-T6",
+      "name": "Forge LP - TXCH/T6 V5",
+      "decimals": 3
+    },
+    {
+      "assetId": "346100ee603eb8690d7ee4ccd4edeb3a36b159d68d7ee484636fbe99b74382ed",
+      "symbol": "FLP-🌱 TXCH-🌀 T11",
+      "name": "Forge LP - 🌱 TXCH/🌀 T11 V5",
+      "decimals": 3
+    },
+    {
+      "assetId": "996f99d7846a375f8df3d7fddad750fc5f0f78ed41c6dc7d89d41de809ee100b",
+      "symbol": "FLP-TXCH-🌀 T11-🍀 T6",
+      "name": "Forge LP - TXCH/🌀 T11/🍀 T6 V6",
+      "decimals": 3
+    },
+    {
+      "assetId": "a2cfc2172b0451dd480ecb5c55560e5454f5e15a9ce78bea074f92bd8cf2a4ec",
+      "symbol": "FLP-🌱 TXCH-🌀 T11-🌊 T8-🍀 T6",
+      "name": "Forge LP - 🌱 TXCH/🌀 T11/🌊 T8/🍀 T6 V6",
+      "decimals": 3
+    },
+    {
+      "assetId": "e840f04ae907835a6932a266cac3bb34b2d5e42dfe5752c9cf1b182f4648c474",
+      "symbol": "FLP-🌊 T8",
+      "name": "Forge LP - 🌊 T8 V6",
+      "decimals": 3
+    },
+    {
+      "assetId": "4251a006872c6e98119f3fd98fd61c9624fbecc6adf7ee86629905dc1e324a37",
+      "symbol": "FLP-🌱 TXCH-🧿 T8 V7",
+      "name": "Forge LP - 🌱 TXCH/🧿 T8 V7 V7",
+      "decimals": 3
+    },
+    {
+      "assetId": "b7d14d22604f9964f38bc59734b7813466a6c0be31e1dc6d6c9a9014149131cd",
+      "symbol": "FLP-🌱 TXCH-🍀 T6",
+      "name": "Forge LP - 🌱 TXCH/🍀 T6 V10",
+      "decimals": 3
+    },
+    {
+      "assetId": "fb715191b6f52dab8ef15d6c4f109b52125199b0d5f54330664791939c366c77",
+      "symbol": "FLP-🌱 TXCH-🌀 T11",
+      "name": "Forge LP - 🌱 TXCH/🌀 T11 V10",
+      "decimals": 3
+    },
+    {
+      "assetId": "b9d148c8ac38a516148d84ee5b53649953393a5ff57cdda75a4a77e07779f985",
+      "symbol": "FLP-🌀 T11-🍀 T6",
+      "name": "Forge LP - 🌀 T11/🍀 T6 V10",
+      "decimals": 3
+    },
+    {
+      "assetId": "65d2cb32855fe74515075d6055ffa8065244deb431a301049001d3e034b536a9",
+      "symbol": "FLP-🌱 TXCH-🌊 T8",
+      "name": "Forge LP - 🌱 TXCH/🌊 T8 V10",
+      "decimals": 3
+    },
+    {
+      "assetId": "8320fe55020f4df9c085fa1d67947ff0cee179b763087079557c4ce1d1a7f549",
+      "symbol": "FLP-🌊 T8",
+      "name": "Forge LP - 🌊 T8 V10",
+      "decimals": 3
+    },
+    {
+      "assetId": "1e430d7c7dc1ad889e9132de26c341a1624ebb56891eb25fbc109ef41c036809",
+      "symbol": "FLP-🌱 TXCH-⚒️T8 V10",
+      "name": "Forge LP - 🌱 TXCH/⚒️T8 V10 V10",
+      "decimals": 3
+    },
+    {
+      "assetId": "6e2ab70414861c0707a96c5346050da50adb747622e8394f2b088d28b7991616",
+      "symbol": "FLP-🌊 T8-⚒️T8 V10",
+      "name": "Forge LP - 🌊 T8/⚒️T8 V10 V10",
+      "decimals": 3
+    },
+    {
+      "assetId": "e64b13912bde295aaf95a9d4b2c98c2aeb265f0063a6970271ea32a748677b16",
+      "symbol": "FLP-🌱 TXCH-🍀 T6",
+      "name": "Forge LP - 🌱 TXCH/🍀 T6 V10",
+      "decimals": 3
+    },
+    {
+      "assetId": "bfe61bab7cfd5105cb74934d5b8d6ce002f440ed825babe52632082326204af3",
+      "symbol": "FLP-🌱 TXCH-🌊 T8",
+      "name": "Forge LP - 🌱 TXCH/🌊 T8 V10",
+      "decimals": 3
+    },
+    {
+      "assetId": "c68f40cf480f5ed9b07f442d7d015b24b3f2188e91ee26b33b5ce62695dc69a9",
+      "symbol": "FLP-🌱 TXCH-🌀 T11-🍀 T6",
+      "name": "Forge LP - 🌱 TXCH/🌀 T11/🍀 T6 V10",
+      "decimals": 3
+    },
+    {
+      "assetId": "b64601cd2797a94108135f0991be6d4f8d61aa4aaf2871e5f6ca801568c3ff28",
+      "symbol": "FLP-🌱 TXCH-🌀 T11-🍀 T6",
+      "name": "Forge LP - 🌱 TXCH/🌀 T11/🍀 T6 V10",
+      "decimals": 3
+    },
+    {
+      "assetId": "c82bae1a847b4d5bb7b0e2761018344a910de261dffa8e804c7e1a2c718ee20e",
+      "symbol": "FLP-🌱 TXCH-🌀 T11-⚡ T14-🌊 T8-🍀 T6",
+      "name": "Forge LP - 🌱 TXCH/🌀 T11/⚡ T14/🌊 T8/🍀 T6 V10",
+      "decimals": 3
+    },
+    {
+      "assetId": "93fea4fc231282edacf34b86bb9c6c1d76cecf9785296416e499b5f501b6cef0",
+      "symbol": "FLP-🌱 TXCH-⚡ T14",
+      "name": "Forge LP - 🌱 TXCH/⚡ T14 V10",
+      "decimals": 3
+    },
+    {
+      "assetId": "37fb2c9318f6fba8eea5b01ec22e750288c778028ff67b5279098b49548ea920",
+      "symbol": "FLP-🌱 TXCH-🌊 T8",
+      "name": "Forge LP - 🌱 TXCH/🌊 T8 V10",
+      "decimals": 3
+    },
+    {
+      "assetId": "917ee255a565f583594940cb491938dbd37b76e0bf8e6d654ebd1a369e604eb1",
+      "symbol": "FLP-⚡ T14",
+      "name": "Forge LP - ⚡ T14 V10",
+      "decimals": 3
+    },
+    {
+      "assetId": "f9ff32ec12cc74eeddd5e2b939e6e0612d9571aa1807143e935a0a9862412913",
+      "symbol": "FLP-🌱 TXCH-🚀 LP T14 CHEST 100X",
+      "name": "Forge LP - 🌱 TXCH/🚀 LP T14 CHEST 100X V10",
+      "decimals": 3
+    },
+    {
+      "assetId": "7f4c27d7ca229468059d6b74827dfd037482d51d55077823ec2c45845ea888fb",
+      "symbol": "t8",
+      "name": "Token 8",
+      "decimals": 3,
+      "emoji": "💵"
+    },
+    {
+      "assetId": "348cbf7443fa22e1902b40d95efef72734ce9be2977cebf29a2510014e2a845c",
+      "symbol": "t14",
+      "name": "Token 14",
+      "decimals": 3,
+      "emoji": "⚡"
+    }
+  ]
+}
